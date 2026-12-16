@@ -25,7 +25,7 @@ for(const [f,de,tr] of V){
  const b=d.querySelector("button");
  b.onclick=async()=>{
   const t=b.textContent;b.textContent="Hazırlanıyor…";
-  try{const r=await fetch(f);const file=new File([await r.blob()],f,{type:"video/mp4"});
+  try{const r=await fetch(f+"?v=2");const file=new File([await r.blob()],f,{type:"video/mp4"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
    else{location.href=f}
   }catch(e){if(e.name!=="AbortError")location.href=f}
