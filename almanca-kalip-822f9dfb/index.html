@@ -20,8 +20,8 @@ const V=[["oh-mein-gott.mp4","Oh mein Gott!","Aman tanrım!"],["komm-schon.mp4",
 const l=document.getElementById("l");
 for(const [f,de,tr] of V){
  const d=document.createElement("div");d.className="k";
- d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}" controls playsinline preload="metadata"></video>
- <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}" download>⬇️ Dosyayı indir</a>`;
+ d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=2" controls playsinline preload="metadata"></video>
+ <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=2" download>⬇️ Dosyayı indir</a>`;
  const b=d.querySelector("button");
  b.onclick=async()=>{
   const t=b.textContent;b.textContent="Hazırlanıyor…";
