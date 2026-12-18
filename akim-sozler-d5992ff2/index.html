@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Türkçe akım sözleri — kontrol</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f6f6f4;color:#222}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:10px 14px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:17px;margin:0 10px 0 0}
+input[type=search]{padding:7px 10px;font-size:15px;border:1px solid #bbb;border-radius:6px;width:260px}
+select,button{padding:6px 9px;font-size:14px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}
+.say{font-size:13px;color:#555}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 10px;border-bottom:1px solid #e6e6e6;vertical-align:top}
+tr.ok{background:#e7f6e7} tr.red{background:#fbe9e9;color:#888}
+.n{color:#999;font-size:12px;width:40px}.v{color:#666;font-size:13px;white-space:nowrap;text-align:right}
+.kim{color:#777;font-size:13px}.soz{font-weight:600}
+.ref a{font-size:12px;margin-right:6px;text-decoration:none;color:#1a5fb4}
+.ref .p{cursor:pointer;color:#c01c28;font-size:12px;margin-right:6px}
+.b button{padding:3px 9px;margin-right:3px}
+.pl iframe{width:min(560px,100%);aspect-ratio:16/9;border:0;margin-top:6px}
+#more{display:block;margin:16px auto;padding:10px 30px}
+</style></head><body>
+<header><h1>🇹🇷 Akım sözleri</h1>
+<input type="search" id="q" placeholder="Ara (söz ya da kişi)…">
+<select id="f"><option value="hep">Hepsi</option><option value="yok">İşaretsiz</option><option value="ok">✓ Tut</option><option value="red">✗ At</option></select>
+<select id="k"><option value="">Tüm kaynaklar</option><option value="mi">myinstants</option><option value="derleme">derleme</option></select>
+<button id="ex">Dışa aktar</button><span class="say" id="say"></span></header>
+<table><tbody id="tb"></tbody></table><button id="more">Daha fazla göster</button>
+<script src="data.js"></script>
+<script>
+const KEY="akim_isaret_v1";let M=JSON.parse(localStorage.getItem(KEY)||"{}");let lim=300;
+const fmt=v=>v>=1e6?(v/1e6).toFixed(1).replace(".0","")+" M":v>=1e3?Math.round(v/1e3)+" B":v?v:"";
+function liste(){const q=document.getElementById("q").value.toLocaleLowerCase("tr"),f=document.getElementById("f").value,k=document.getElementById("k").value;
+ return D.map((r,i)=>[r,i]).filter(([r,i])=>{const m=M[i];if(f=="yok"&&m)return false;if((f=="ok"||f=="red")&&m!=f)return false;
+ if(k=="mi"&&!r[3].some(x=>x.startsWith("mi:")))return false;if(k=="derleme"&&!r[1].startsWith("derleme"))return false;
+ return !q||(r[0]+" "+r[1]).toLocaleLowerCase("tr").includes(q)})}
+function ciz(){const L=liste(),tb=document.getElementById("tb");tb.innerHTML="";
+ for(const [r,i] of L.slice(0,lim)){const tr=document.createElement("tr");tr.className=M[i]||"";
+  const refs=r[3].map(x=>{const [t,v]=[x.slice(0,x.indexOf(":")),x.slice(x.indexOf(":")+1)];
+   if(t=="mi")return `<a target=_blank href="https://www.myinstants.com/en/instant/${v}/">myinstants</a>`;
+   const [id,s]=v.split("@");return `<span class=p data-id="${id}" data-s="${s||0}">▶</span><a target=_blank href="https://www.youtube.com/watch?v=${id}${s?"&t="+s+"s":""}">YouTube</a>`}).join("");
+  tr.innerHTML=`<td class=n>${i+1}</td><td><div class=soz></div><div class=kim></div><div class=ref>${refs}</div><div class=pl></div></td><td class=v>${fmt(r[2])}</td><td class=b><button data-m=ok>✓</button><button data-m=red>✗</button></td>`;
+  tr.querySelector(".soz").textContent=r[0];tr.querySelector(".kim").textContent=r[1];
+  tr.querySelectorAll(".b button").forEach(b=>b.onclick=()=>{M[i]=M[i]==b.dataset.m?undefined:b.dataset.m;if(!M[i])delete M[i];localStorage.setItem(KEY,JSON.stringify(M));tr.className=M[i]||"";sayac()});
+  tr.querySelectorAll(".p").forEach(p=>p.onclick=()=>{const pl=tr.querySelector(".pl");pl.innerHTML=pl.innerHTML?"":`<iframe allow="autoplay" src="https://www.youtube-nocookie.com/embed/${p.dataset.id}?autoplay=1&start=${p.dataset.s}"></iframe>`});
+  tb.appendChild(tr)}
+ document.getElementById("more").style.display=L.length>lim?"block":"none";sayac(L.length)}
+function sayac(n){const v=Object.values(M);document.getElementById("say").textContent=`${n??""}${n!=null?" eşleşme · ":""}toplam ${D.length} · ✓ ${v.filter(x=>x=="ok").length} · ✗ ${v.filter(x=>x=="red").length} · işaretsiz ${D.length-v.length}`}
+let tm;document.getElementById("q").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{lim=300;ciz()},200)};
+document.getElementById("f").onchange=document.getElementById("k").onchange=()=>{lim=300;ciz()};
+document.getElementById("more").onclick=()=>{lim+=500;ciz()};
+document.getElementById("ex").onclick=()=>{const o={tut:[],at:[]};for(const [i,m] of Object.entries(M))(m=="ok"?o.tut:o.at).push(D[i][0]);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="akim_isaretler.json";a.click()};
+ciz();
+</script></body></html>
