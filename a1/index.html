@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>A1 videoları</title>
+<meta name="robots" content="noindex,nofollow"><title>A1 Almanca</title>
 <style>
 body{margin:0;background:#111;color:#fff;font:16px -apple-system,system-ui,sans-serif}
 main{max-width:520px;margin:auto;padding:16px}
@@ -11,8 +11,11 @@ video{width:100%;border-radius:10px;background:#000;max-height:70vh}
 button,a.b{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:14px;border:0;border-radius:10px;font:600 16px -apple-system,system-ui;text-align:center;text-decoration:none}
 button{background:#ffe800;color:#000}a.b{background:#333;color:#fff}
 .n{color:#aaa;font-size:13px;margin-top:8px}
+.g img{width:100%;border-radius:10px;display:block;margin-top:8px}
 </style></head><body><main>
-<h1>🇩🇪 A1 videoları</h1>
+<h1>🇩🇪 A1 Almanca</h1>
+<div class="k g" id="kr"><h2><span>Karosel:</span> Türkçeye çevirince saçma çıkan 5 Almanca deyim</h2>
+<button id="kb">📲 7 kartın hepsini Fotoğraflara kaydet</button><div id="ki"></div></div>
 <div id="l"></div>
 <p class="n">“Fotoğraflara kaydet” → açılan menüde <b>Videoyu Kaydet</b>'e bas. Çalışmazsa “Dosyayı indir”, ya da videoya basılı tut.</p>
 </main><script>
@@ -31,4 +34,13 @@ for(const [f,de,tr] of V){
   }catch(e){if(e.name!=="AbortError")location.href=f}
   b.textContent=t};
  l.appendChild(d)}
+const K=[1,2,3,4,5,6,7].map(i=>"de-deyim/"+i+".jpg");
+const ki=document.getElementById("ki");
+for(const f of K){const a=document.createElement("a");a.href=f;a.download="";a.innerHTML=`<img src="${f}" loading="lazy">`;ki.appendChild(a)}
+const kb=document.getElementById("kb");
+kb.onclick=async()=>{const t=kb.textContent;kb.textContent="Hazırlanıyor…";
+ try{const fs=await Promise.all(K.map(async(f,i)=>new File([await (await fetch(f)).blob()],"deyim_"+(i+1)+".jpg",{type:"image/jpeg"})));
+  if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs})}else{alert("Kartlara tek tek basılı tutup kaydet")}
+ }catch(e){if(e.name!=="AbortError")alert("Kartlara tek tek basılı tutup kaydet")}
+ kb.textContent=t};
 </script></body></html>
