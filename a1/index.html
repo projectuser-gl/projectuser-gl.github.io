@@ -14,33 +14,22 @@ button{background:#ffe800;color:#000}a.b{background:#333;color:#fff}
 .g img{width:100%;border-radius:10px;display:block;margin-top:8px}
 </style></head><body><main>
 <h1>🇩🇪 A1 Almanca</h1>
-<div class="k g" id="kr"><h2><span>Karosel:</span> Türkçeye çevirince saçma çıkan 5 Almanca deyim</h2>
-<button id="kb">📲 7 kartın hepsini Fotoğraflara kaydet</button><div id="ki"></div></div>
 <div id="l"></div>
 <p class="n">“Fotoğraflara kaydet” → açılan menüde <b>Videoyu Kaydet</b>'e bas. Çalışmazsa “Dosyayı indir”, ya da videoya basılı tut.</p>
 </main><script>
-const V=[["almanca-tanisma.mp4","Almanca tanışma kalıpları","kalemli video (sesli)"],["almanca-kaliplar.mp4","Almanca kalıplar","kalemli video (sesli)"],["lass-mich-in-ruhe.mp4","Lass mich in Ruhe!","Beni rahat bırak!"]];
+const V=[["almanca-40-fiil.mp4","40 Almanca fiil","ön ek çarpım tablosu (1080p)"]];
 const l=document.getElementById("l");
 for(const [f,de,tr] of V){
  const d=document.createElement("div");d.className="k";
- d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=2" controls playsinline preload="metadata"></video>
- <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=2" download>⬇️ Dosyayı indir</a>`;
+ d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=3" controls playsinline preload="metadata"></video>
+ <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=3" download>⬇️ Dosyayı indir</a>`;
  const b=d.querySelector("button");
  b.onclick=async()=>{
   const t=b.textContent;b.textContent="Hazırlanıyor…";
-  try{const r=await fetch(f+"?v=2");const file=new File([await r.blob()],f,{type:"video/mp4"});
+  try{const r=await fetch(f+"?v=3");const file=new File([await r.blob()],f,{type:"video/mp4"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
    else{location.href=f}
   }catch(e){if(e.name!=="AbortError")location.href=f}
   b.textContent=t};
  l.appendChild(d)}
-const K=[1,2,3,4,5,6,7].map(i=>"de-deyim/"+i+".jpg");
-const ki=document.getElementById("ki");
-for(const f of K){const a=document.createElement("a");a.href=f;a.download="";a.innerHTML=`<img src="${f}" loading="lazy">`;ki.appendChild(a)}
-const kb=document.getElementById("kb");
-kb.onclick=async()=>{const t=kb.textContent;kb.textContent="Hazırlanıyor…";
- try{const fs=await Promise.all(K.map(async(f,i)=>new File([await (await fetch(f)).blob()],"deyim_"+(i+1)+".jpg",{type:"image/jpeg"})));
-  if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs})}else{alert("Kartlara tek tek basılı tutup kaydet")}
- }catch(e){if(e.name!=="AbortError")alert("Kartlara tek tek basılı tutup kaydet")}
- kb.textContent=t};
 </script></body></html>
