@@ -17,16 +17,16 @@ button{background:#ffe800;color:#000}a.b{background:#333;color:#fff}
 <div id="l"></div>
 <p class="n">“Fotoğraflara kaydet” → açılan menüde <b>Videoyu Kaydet</b>'e bas. Çalışmazsa “Dosyayı indir”, ya da videoya basılı tut.</p>
 </main><script>
-const V=[["almanca-kalem-18-ifade.mp4","18 Almanca ifade","kalemli tablo"]];
+const V=[["almanca-6-kalip.mp4","6 Almanca kalıp","günlük hayattan"]];
 const l=document.getElementById("l");
 for(const [f,de,tr] of V){
  const d=document.createElement("div");d.className="k";
- d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=3" controls playsinline preload="metadata"></video>
- <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=3" download>⬇️ Dosyayı indir</a>`;
+ d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=4" controls playsinline preload="metadata"></video>
+ <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=4" download>⬇️ Dosyayı indir</a>`;
  const b=d.querySelector("button");
  b.onclick=async()=>{
   const t=b.textContent;b.textContent="Hazırlanıyor…";
-  try{const r=await fetch(f+"?v=3");const file=new File([await r.blob()],f,{type:"video/mp4"});
+  try{const r=await fetch(f+"?v=4");const file=new File([await r.blob()],f,{type:"video/mp4"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
    else{location.href=f}
   }catch(e){if(e.name!=="AbortError")location.href=f}
