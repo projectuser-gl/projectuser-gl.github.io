@@ -17,16 +17,16 @@ button{background:#ffe800;color:#000}a.b{background:#333;color:#fff}
 <div id="l"></div>
 <p class="n">“Fotoğraflara kaydet” → açılan menüde <b>Videoyu Kaydet</b>'e bas. Çalışmazsa “Dosyayı indir”, ya da videoya basılı tut.</p>
 </main><script>
-const V=[["kapili-kosu.mp4","Kapılı koşu: Wer bist du?","Sen kimsin?"],["recep-almanca.mp4","Recep: Worum geht's?","Bunun konusu ne?"]];
+const V=[["kapili-kosu.mp4", "Kapılı koşu: Wer bist du?", "Sen kimsin?"], ["kaynana-savasi.mp4", "Kaynana savaşı: Das geht dich nichts an!", "Seni ilgilendirmez!"], ["hakaret-paketi.mp4", "Hakaret paketi: Trottel!", "Salak!"], ["kavga.mp4", "Kavga: Nimm das!", "Al bakalım!"], ["cam-kopru.mp4", "Cam köprü: der Löffel", "Kaşık"], ["sanal-bebek.mp4", "Sanal bebek: Ich habe Hunger.", "Acıktım."], ["terlik.mp4", "Terlik: Beeil dich!", "Acele et!"], ["ritim.mp4", "Ritim: Wunderbar!", "Harika!"], ["gta.mp4", "GTA: Steig ein!", "Bin arabaya!"], ["recep-almanca.mp4", "Recep: Worum geht's?", "Bunun konusu ne?"]];
 const l=document.getElementById("l");
 for(const [f,de,tr] of V){
  const d=document.createElement("div");d.className="k";
- d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=6" controls playsinline preload="metadata"></video>
- <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=6" download>⬇️ Dosyayı indir</a>`;
+ d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=7#t=0.1" controls playsinline preload="metadata"></video>
+ <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=7" download>⬇️ Dosyayı indir</a>`;
  const b=d.querySelector("button");
  b.onclick=async()=>{
   const t=b.textContent;b.textContent="Hazırlanıyor…";
-  try{const r=await fetch(f+"?v=6");const file=new File([await r.blob()],f,{type:"video/mp4"});
+  try{const r=await fetch(f+"?v=7");const file=new File([await r.blob()],f,{type:"video/mp4"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
    else{location.href=f}
   }catch(e){if(e.name!=="AbortError")location.href=f}
