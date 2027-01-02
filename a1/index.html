@@ -12,24 +12,37 @@ button,a.b{display:block;width:100%;box-sizing:border-box;margin-top:10px;paddin
 button{background:#ffe800;color:#000}a.b{background:#333;color:#fff}
 .n{color:#aaa;font-size:13px;margin-top:8px}
 .g img{width:100%;border-radius:10px;display:block;margin-top:8px}
+.h{position:sticky;top:0;z-index:5;background:#111;padding:8px 0 12px;margin-bottom:8px}
+.h button{margin-top:0;padding:20px 14px;font-size:20px}.h button.hz{background:#2ecc71;color:#04210f}.h .n{margin:8px 2px 0;font-size:14px;color:#ccc}
 </style></head><body><main>
 <h1>🇩🇪 A1 Almanca</h1>
+<div class="h"><button id="hep"></button><p class="n">Bas, insin (205 MB). Yeşil olunca bir daha bas, menüde <b>Kaydet</b>'i seç: hepsi galeriye düşer.</p></div>
 <div id="l"></div>
 <p class="n">“Fotoğraflara kaydet” → açılan menüde <b>Videoyu Kaydet</b>'e bas. Çalışmazsa “Dosyayı indir”, ya da videoya basılı tut.</p>
 </main><script>
 const V=[["kapili-kosu.mp4", "Kapılı koşu: Wer bist du?", "Sen kimsin?"], ["kaynana-savasi.mp4", "Kaynana savaşı: Das geht dich nichts an!", "Seni ilgilendirmez!"], ["hakaret-paketi.mp4", "Hakaret paketi: Trottel!", "Salak!"], ["kavga.mp4", "Kavga: Nimm das!", "Al bakalım!"], ["cam-kopru.mp4", "Cam köprü: der Löffel", "Kaşık"], ["sanal-bebek.mp4", "Sanal bebek: Ich habe Hunger.", "Acıktım."], ["terlik.mp4", "Terlik: Beeil dich!", "Acele et!"], ["ritim.mp4", "Ritim: Wunderbar!", "Harika!"], ["gta.mp4", "GTA: Steig ein!", "Bin arabaya!"], ["recep-almanca.mp4", "Recep: Worum geht's?", "Bunun konusu ne?"]];
+const S="?v=7",OYUN=V.map(x=>x[0]).filter(f=>f!=="recep-almanca.mp4"),depo={};
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+// dosyayi bir kez indirir, sonra hafizadan verir
+async function getir(f){if(!depo[f]){const r=await fetch(f+S);if(!r.ok)throw new Error(r.status);depo[f]=new File([await r.blob()],f,{type:"video/mp4"})}return depo[f]}
+function dosya(L){L.forEach((f,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=f+S;a.download=f;document.body.appendChild(a);a.click();a.remove()},i*900))}
+// L: dosya adlari, b: buton. iPhone: indir, sonra paylas menusu (Kaydet). Digerleri: dogrudan indirme
+async function indir(L,b){
+ if(b._is)return;const ad=b._ad||(b._ad=b.textContent),yaz=(t,h)=>{b.textContent=t;b.classList.toggle("hz",!!h)};
+ if(!iOS||!navigator.canShare){dosya(L);yaz("⬇️ İniyor, bildirimlere bak");setTimeout(()=>yaz(ad),L.length*900+4000);return}
+ b._is=true;
+ try{let n=L.filter(f=>depo[f]).length;const K=L.filter(f=>!depo[f]);if(K.length)yaz(L.length>1?`İniyor… ${n}/${L.length}`:"İniyor…");
+  await Promise.all([0,1,2].map(async()=>{while(K.length){const f=K.shift();await getir(f);n++;if(L.length>1)yaz(`İniyor… ${n}/${L.length}`)}}));
+  const F=L.map(f=>depo[f]);if(!navigator.canShare({files:F}))throw new Error("paylasim yok");
+  await navigator.share({files:F});yaz(ad)}
+ catch(e){if(e.name==="NotAllowedError")yaz("✅ İndi! Galeriye kaydetmek için bir daha bas",1);else if(e.name==="AbortError")yaz("✅ Hazır: kaydetmek için bas",1);else yaz("Olmadı, bir daha bas")}
+ b._is=false}
+const hep=document.getElementById("hep");hep.textContent=`📲 ${OYUN.length} oyunu galeriye indir`;hep.onclick=()=>indir(OYUN,hep);
 const l=document.getElementById("l");
 for(const [f,de,tr] of V){
  const d=document.createElement("div");d.className="k";
- d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}?v=7#t=0.1" controls playsinline preload="metadata"></video>
- <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}?v=7" download>⬇️ Dosyayı indir</a>`;
- const b=d.querySelector("button");
- b.onclick=async()=>{
-  const t=b.textContent;b.textContent="Hazırlanıyor…";
-  try{const r=await fetch(f+"?v=7");const file=new File([await r.blob()],f,{type:"video/mp4"});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
-   else{location.href=f}
-  }catch(e){if(e.name!=="AbortError")location.href=f}
-  b.textContent=t};
+ d.innerHTML=`<h2><span>${de}</span> = ${tr}</h2><video src="${f}${S}#t=0.1" controls playsinline preload="metadata"></video>
+ <button>📲 Fotoğraflara kaydet</button><a class="b" href="${f}${S}" download>⬇️ Dosyayı indir</a>`;
+ const b=d.querySelector("button");b.onclick=()=>indir([f],b);
  l.appendChild(d)}
 </script></body></html>
